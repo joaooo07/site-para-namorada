@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Luiza Grell Maier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style id="theme-vars">
+    :root{
+      --bg: #fff5f8;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #6b7280;
+      --accent: #ec407a;
+      --accent-2: #8e24aa;
+      --ring: rgba(236, 64, 122, .25);
+      --shadow: 0 10px 30px rgba(236,64,122,.15);
+      --glass: rgba(255,255,255,.6);
+      --font-display: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+    [data-theme="dark"]{
+      --bg: #0b0b12;
+      --card: #12121b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #ff5c93;
+      --accent-2: #a78bfa;
+      --ring: rgba(167,139,250,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.5);
+      --glass: rgba(18,18,27,.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--font-display); color:var(--text); background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(236,64,122,.15), transparent 60%),
+        radial-gradient(1000px 500px at 110% 0%, rgba(167,139,250,.15), transparent 60%),
+        var(--bg);
+      transition: background 400ms ease, color 300ms ease;
+    }
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: var(--glass);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .wrap{max-width:1160px; margin:0 auto; padding:14px 16px;}
+    .row{display:flex; align-items:center; gap:12px; justify-content:space-between}
+    .brand{font-weight:800; letter-spacing:.3px}
+    .brand .heart{filter:drop-shadow(0 4px 10px rgba(236,64,122,.45))}
+    .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    button, .btn{
+      appearance:none; border:none; border-radius:12px; padding:10px 14px; cursor:pointer; font-weight:600;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:white; box-shadow: var(--shadow);
+      transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn-outline{background:transparent; color:var(--text); border:1px solid rgba(0,0,0,.12); box-shadow:none}
+    .btn-ghost{background:transparent; color:var(--accent); border:none}
+    button:active{transform:translateY(2px)}
+    .pill{padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.3px; background:rgba(236,64,122,.12); color:var(--accent)}
+
+    main{max-width:1160px; margin:24px auto 120px; padding:0 16px}
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:stretch}
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}}
+    .card{
+      background:var(--card); border-radius:20px; padding:18px; box-shadow:var(--shadow);
+      border: 1px solid rgba(0,0,0,.06);
+      position:relative; overflow:hidden
+    }
+    .card h2{margin:0 0 8px; font-size:28px}
+    .card .muted{color:var(--muted); font-size:14px}
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; margin-top:16px}
+    .col-3{grid-column: span 3}
+    .col-4{grid-column: span 4}
+    .col-5{grid-column: span 5}
+    .col-6{grid-column: span 6}
+    .col-7{grid-column: span 7}
+    .col-8{grid-column: span 8}
+    .col-12{grid-column: span 12}
+    @media (max-width:980px){.col-8,.col-7,.col-6,.col-5,.col-4,.col-3{grid-column:span 12}}
+
+    .typing{min-height:40px; border-left:3px solid var(--accent); padding-left:12px; font-size:18px}
+    .caret{display:inline-block; width:10px; background:currentColor; animation:blink 1s step-end infinite}
+    @keyframes blink{50%{background:transparent}}
+
+    .gallery{position:relative; aspect-ratio:16/10; border-radius:18px; overflow:hidden; background:#000}
+    .gallery img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 800ms ease, transform 12s ease; transform:scale(1.05)}
+    .gallery img.active{opacity:1; transform:scale(1.15)}
+    .gallery .nav{position:absolute; inset:auto 0 10px; display:flex; justify-content:center; gap:8px}
+    .dot{width:10px; height:10px; background:rgba(255,255,255,.7); border-radius:50%; border:1px solid rgba(0,0,0,.15); cursor:pointer}
+    .dot.active{background:white}
+
+    .stats{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
+    .stat{padding:12px 10px; border-radius:14px; background:linear-gradient(180deg, rgba(236,64,122,.08), transparent); border:1px dashed rgba(236,64,122,.25)}
+    .stat .num{font-size:28px; font-weight:800}
+    .stat .lbl{font-size:12px; color:var(--muted); letter-spacing:.3px}
+
+    .notes-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:10px; margin-top:10px}
+    .note{background:linear-gradient(180deg, #fff0f5, #ffffff); border:1px solid rgba(236,64,122,.2); padding:10px; border-radius:12px; position:relative}
+    [data-theme="dark"] .note{background:linear-gradient(180deg, #1a1622, #171421);}
+    .note .x{position:absolute; top:6px; right:6px; background:transparent; color:var(--muted); border:none; cursor:pointer}
+
+    .timeline{position:relative; padding-left:20px; margin-top:8px}
+    .timeline:before{content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(var(--accent), transparent)}
+    .milestone{position:relative; margin:10px 0; padding-left:12px}
+    .milestone:before{content:""; position:absolute; left:-2px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--ring)}
+    .milestone.passed:before{background:linear-gradient(135deg, #10b981, #34d399)}
+
+    .confetti{position:fixed; pointer-events:none; inset:0; overflow:hidden; z-index:1000}
+    .heart{position:absolute; font-size:16px; opacity:.9; animation:fall 3.4s linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg); opacity:0}}
+
+    footer{position:fixed; right:16px; bottom:16px; left:16px; display:flex; gap:8px; justify-content:space-between; align-items:center}
+    .footer-card{flex:1; background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:8px 12px; box-shadow:var(--shadow); display:flex; gap:8px; align-items:center}
+
+    dialog{border:none; border-radius:18px; padding:0; background:var(--card); color:var(--text); width:min(760px, 94vw)}
+    dialog::backdrop{background:rgba(0,0,0,.45)}
+    .modal-hd{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid rgba(0,0,0,.08)}
+    .modal-bd{padding:16px}
+    .form{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .form label{font-size:12px; color:var(--muted)}
+    .form input, .form textarea, .form select{width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.12); background:transparent; color:var(--text)}
+    .form textarea{min-height:90px}
+    .full{grid-column:1/-1}
+
+    .click-heart{position:fixed; pointer-events:none; animation:rise 900ms ease forwards; font-size:18px}
+    @keyframes rise{0%{transform:translate(-50%,-50%) scale(.8); opacity:1} 100%{transform:translate(-50%,-120%) scale(1.4); opacity:0}}
+
+    .reveal{opacity:0; transform:translateY(10px); transition: all 600ms ease}
+    .reveal.show{opacity:1; transform:none}
+
+    .small{font-size:12px; color:var(--muted)}
+    a{color:var(--accent)}
+
+    #viz{width:100%; height:80px; background:linear-gradient(180deg, rgba(0,0,0,.06), transparent); border-radius:12px}
+
+    #scratchWrap{position:relative; aspect-ratio:16/9; background:#111; border-radius:14px; overflow:hidden}
+    #scratchImg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.9)}
+    #scratchCanvas{position:absolute; inset:0}
+
+    .badges{display:flex; gap:8px; flex-wrap:wrap}
+    .badge{padding:6px 10px; border-radius:999px; border:1px solid rgba(0,0,0,.1); background:linear-gradient(180deg, rgba(255,255,255,.6), transparent)}
+
+    #ideasList .idea{display:flex; gap:10px; align-items:center; justify-content:space-between; padding:10px; border-radius:12px; border:1px solid rgba(0,0,0,.08); background:linear-gradient(180deg, #fff0f5, #ffffff)}
+    [data-theme="dark"] #ideasList .idea{background:linear-gradient(180deg, #1a1622, #171421)}
+    #ideasList .actions{display:flex; gap:8px; flex-wrap:wrap}
+
+    #btnMenu{ display:none; }
+    @media (max-width: 820px){
+      .row{ gap:8px; }
+      #btnMenu{ display:inline-block; }
+
+      .controls{
+        position: fixed;
+        top: 64px; right: 12px; left: 12px;
+        background: var(--card);
+        border: 1px solid rgba(0,0,0,.08);
+        border-radius: 14px;
+        padding: 12px;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        z-index: 60;
+
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity .2s ease, transform .2s ease;
+      }
+      .controls.open{
+        opacity:1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .controls > * { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap row">
+      <div class="brand">
+        <span class="pill">para</span>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:6px">
+          <div style="font-size:20px"><span id="welcome">Bem-vinda, Luiza</span></div>
+          <div class="small">— feito com amor<span class="heart">❤</span> por <span id="byName">João</span></div>
+        </div>
+      </div>
+
+      <button class="btn-outline" id="btnMenu" title="Menu" aria-expanded="false" aria-controls="controlsPanel">☰</button>
+
+      <div class="controls" id="controlsPanel">
+        <button id="btnMusic" title="Tocar música">♪ Música</button>
+        <button class="btn-outline" id="btnTheme" title="Alternar tema">🌞/🌙</button>
+        <button class="btn-outline" id="btnDates" title="Ideias de Encontro">Ideias</button>
+        <button class="btn-outline" id="btnAccent" title="Cor do tema">🎨</button>
+        <button class="btn-outline" id="btnBackup" title="Backup">Backup</button>
+        <button class="btn-outline" id="btnShare" title="Compartilhar">Compartilhar</button>
+        <label class="btn-ghost" for="restoreFile" title="Restaurar">Restaurar</label>
+        <input id="restoreFile" type="file" accept="application/json" style="display:none" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card reveal">
+        <h2 id="headline">É sobre nós dois</h2>
+        <p class="muted" id="subheadline">Deixa eu te mostrar o quanto cada dia com você vale a pena.</p>
+        <div class="stats" style="margin-top:12px">
+          <div class="stat">
+            <div class="num" id="daysTogether">—</div>
+            <div class="lbl">dias juntos</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="liveTimer">—</div>
+            <div class="lbl">tempo ao vivo</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="nextMonthversary">—</div>
+            <div class="lbl">faltam p/ mêsversário</div>
+          </div>
+        </div>
+        <div class="typing" id="typing"></div>
+        <div class="badges" id="badges" style="margin-top:10px"></div>
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
+          <button id="btnSurprise">Surpreenda ✨</button>
+          <button class="btn-outline" id="btnEaster">O que é isso? 😉</button>
+          <button class="btn-outline" id="btnAddCalendar">Adicionar mêsversário ao calendário</button>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="gallery" id="gallery" aria-label="Galeria com transição">
+          <div class="nav" id="galleryDots"></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap">
+          <div class="small">Clique na foto para ampliar • Arraste para trocar</div>
+          <div style="margin-left:auto">
+            <label class="small">Filtro</label>
+            <select id="filterSel">
+              <option value="none">Normal</option>
+              <option value="grayscale(1)">Preto & branco</option>
+              <option value="sepia(0.7)">Sépia</option>
+              <option value="contrast(1.2) saturate(1.2)">Vivo</option>
+              <option value="blur(1px) brightness(1.1)">Sonho</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card col-7 reveal">
+        <h2>Cartas de Amor - (Gerada com IA) </h2>
+        <p class="muted">Gere uma cartinha personalizada (fiquei sem ideia...)</p>
+        <div class="form">
+          <div>
+            <label>Tonalidade</label>
+            <select id="tone">
+              <option value="doce">Doce</option>
+              <option value="poetica">Poética</option>
+              <option value="divertida">Divertida</option>
+              <option value="gratidão">Gratidão</option>
+            </select>
+          </div>
+          <div>
+            <label>Tamanho</label>
+            <select id="len">
+              <option value="curta">Curta</option>
+              <option value="media">Média</option>
+              <option value="longa">Longa</option>
+            </select>
+          </div>
+          <div>
+            <label>Fonte</label>
+            <select id="fontSel">
+              <option value="display">Padrão</option>
+              <option value="script">Caligrafia</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Detalhes que não podem faltar</label>
+            <input id="extras" placeholder="Ex.: nosso primeiro encontro na praça..."/>
+          </div>
+          <div class="full" style="display:flex; gap:8px; flex-wrap:wrap">
+            <button id="btnGen">Gerar cartinha</button>
+            <button class="btn-outline" id="btnCopy">Copiar</button>
+            <button class="btn-outline" id="btnPrint">Imprimir</button>
+           
+          </div>
+          <div class="full">
+            <textarea id="letter" placeholder="Sua carta aparecerá aqui..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-5 reveal">
+        <h2>Playlist </h2>
+        <p class="muted">Coloque uma música e veja o gráfico pulsar no ritmo.</p>
+        <audio id="player" preload="none" crossorigin="anonymous" loop></audio>
+        <canvas id="viz"></canvas>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
+          <button id="play">▶️ Tocar</button>
+          <button id="pause" class="btn-outline">⏸️ Pausar</button>
+          <button id="btnBeat" class="btn-outline">💓 Pulsar</button>
+        </div>
+        <div style="margin-top:10px">
+          <label class="small">Escolher trilha</label>
+          <select id="tracks" style="width:100%">
+            <option value="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9a4f4bf1b5.mp3?filename=calm-ambient-110397.mp3">Calm Ambient</option>
+            <option value="https://cdn.pixabay.com/download/audio/2021/12/14/audio_a42a3fdd2e.mp3?filename=soft-piano-121347.mp3">Soft Piano</option>
+            <option value="https://cdn.pixabay.com/download/audio/2022/10/30/audio_1e6e02a9e3.mp3?filename=romantic-ambient-124009.mp3">Romantic Ambient</option>
+          </select>
+        </div>
+        <div class="small" style="margin-top:6px">Crédito: Pixabay (royalty-free).</div>
+      </div>
+
+      <div class="card col-7 reveal">
+        <h2>Notas & Gratidão</h2>
+        <div class="form">
+          <div class="full" style="display:flex; gap:8px">
+            <input id="noteInput" placeholder="Escreva um bilhetinho...">
+            <button id="addNote">Adicionar</button>
+          </div>
+        </div>
+        <div class="notes-list" id="notes"></div>
+        <hr style="opacity:.2; margin:16px 0">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+          <input id="gratitude" placeholder="Hoje sou grato(a) por..." style="flex:1">
+          <button id="addGratitude" class="btn-outline">Adicionar à jarra</button>
+          <span class="small" id="streak">Streak: 0 dias 🔥</span>
+        </div>
+      </div>
+
+      <div class="card col-5 reveal">
+        <h2>Linha do Tempo & Conquistas</h2>
+        <p class="muted">Marcos do nosso amor 💞</p>
+        <div class="timeline" id="timeline"></div>
+        <div style="margin-top:8px">
+          <div class="small">Conquistas desbloqueadas:</div>
+          <div class="badges" id="achievements"></div>
+        </div>
+      </div>
+
+      <div class="card col-8 reveal">
+        <h2>Lista de Planos</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px">
+          <input id="bucketInput" placeholder="Ex.: Ver o nascer do sol na praia" style="flex:1">
+          <button id="addBucket">Adicionar</button>
+          <div class="small" id="bucketProgress">0% concluído</div>
+        </div>
+        <div class="notes-list" id="bucket"></div>
+      </div>
+
+      <div class="card col-4 reveal">
+        <h2>Modo Foto — Galeria Personalizável</h2>
+        <div class="form">
+          <div class="full" style="display:flex; gap:8px">
+            <input id="imgUrl" placeholder="Cole a URL de uma foto (https://...)">
+            <button id="addImg">Adicionar</button>
+          </div>
+        </div>
+        <div class="small">Dica: links públicos (Google Fotos/Drive) ou Unsplash.</div>
+      </div>
+
+      <div class="card col-12 reveal">
+        <h2>Cartão Surpresa </h2>
+        <div id="scratchWrap">
+          <img id="scratchImg" src="imagem1.webp" alt="Foto"/>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <div class="small" style="margin-top:6px">Dica: dá pra trocar a foto na galeria e copiar o link aqui depois ;)</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-card">
+      <div>📅 Próximas datas: <strong id="nextDates">—</strong></div>
+      <div style="display:flex; gap:8px; align-items:center">
+        <div class="small">Use 🎨 para cor, 🌞/🌙 para tema e 💡 para ideias de encontro.</div>
+        <button id="btnWhisper" class="btn-outline">Sussurro 💭</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="dlgDates">
+    <div class="modal-hd">
+      <div style="font-weight:700">Ideias de Encontro</div>
+      <button class="btn-outline" id="closeDates">Fechar</button>
+    </div>
+    <div class="modal-bd">
+      <div class="form">
+        <div>
+          <label>Vibe</label>
+          <select id="dateVibe">
+            <option value="any">Qualquer</option>
+            <option value="romantico">Romântico</option>
+            <option value="aventura">Aventura</option>
+            <option value="cultura">Cultura</option>
+            <option value="gastronomia">Gastronomia</option>
+            <option value="caseiro">Caseiro</option>
+          </select>
+        </div>
+        <div>
+          <label>Orçamento</label>
+          <select id="dateBudget">
+            <option value="any">Qualquer</option>
+            <option value="$">$ — baixo</option>
+            <option value="$$">$$ — médio</option>
+            <option value="$$$">$$$ — alto</option>
+          </select>
+        </div>
+        <div>
+          <label>Período</label>
+          <select id="dateTime">
+            <option value="any">Qualquer</option>
+            <option value="manha">Manhã</option>
+            <option value="tarde">Tarde</option>
+            <option value="noite">Noite</option>
+          </select>
+        </div>
+        <div>
+          <label>Local</label>
+          <select id="datePlace">
+            <option value="any">Qualquer</option>
+            <option value="casa">Em casa</option>
+            <option value="cidade">Pela cidade</option>
+            <option value="natureza">Na natureza</option>
+          </select>
+        </div>
+        <div>
+          <label>Clima</label>
+          <select id="dateWeather">
+            <option value="any">Tanto faz</option>
+            <option value="sol">Ensolarado</option>
+            <option value="chuva">Chuvoso</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Data</label>
+          <input id="ideaDate" type="date"/>
+        </div>
+        <div>
+          <label>Hora</label>
+          <input id="ideaTime" type="time" value="20:00"/>
+        </div>
+
+        <div class="full" style="display:flex; gap:8px; flex-wrap:wrap">
+          <button id="genIdeas">Gerar ideias</button>
+        </div>
+
+        <div class="full">
+          <div id="ideasList"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dlgAccent">
+    <div class="modal-hd">
+      <div style="font-weight:700">Cor do Tema</div>
+      <button class="btn-outline" id="closeAccent">Fechar</button>
+    </div>
+    <div class="modal-bd">
+      <input id="accentQuick" type="color" value="#ec407a"/>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox">
+    <img id="lightImg" alt="Foto" style="max-width:90vw; max-height:80vh; display:block; margin:auto; border-radius:14px; transition:transform .2s ease" />
+  </dialog>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+    const clamp=(n,min,max)=> Math.min(max, Math.max(min,n));
+    const DAY = 24*60*60*1000;
+
+    const store = {
+      get(){
+        try{ return JSON.parse(localStorage.getItem('romance:config')||'{}') }catch{return {}}
+      },
+      set(data){ localStorage.setItem('romance:config', JSON.stringify(data)) },
+      notes: { all(){ try{return JSON.parse(localStorage.getItem('romance:notes')||'[]')}catch{return []} }, save(arr){ localStorage.setItem('romance:notes', JSON.stringify(arr)) }},
+      photos:{ all(){ try{return JSON.parse(localStorage.getItem('romance:photos')||'[]')}catch{return []} }, save(arr){ localStorage.setItem('romance:photos', JSON.stringify(arr)) }},
+      gratitude:{ all(){ try{return JSON.parse(localStorage.getItem('romance:grat')||'[]')}catch{return []} }, save(arr){ localStorage.setItem('romance:grat', JSON.stringify(arr)) }},
+      bucket:{ all(){ try{return JSON.parse(localStorage.getItem('romance:bucket')||'[]')}catch{return []} }, save(arr){ localStorage.setItem('romance:bucket', JSON.stringify(arr)) }},
+      badges:{ all(){ try{return JSON.parse(localStorage.getItem('romance:badges')||'{}')}catch{return {}} }, save(obj){ localStorage.setItem('romance:badges', JSON.stringify(obj)) }},
+    };
+
+    const defaultPhotos = [
+        'imagem1.webp',
+        'imagem2.jpg',
+        'imagem3.webp',
+        'imagem4.webp'
+];
+
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyThemeMode(mode){
+      const dark = mode==='dark' || (mode==='auto' && prefersDark.matches);
+      document.body.setAttribute('data-theme', dark? 'dark' : '');
+    }
+    $('#btnTheme').addEventListener('click', ()=>{
+      const cfg = store.get(); const current = cfg.theme||'auto';
+      const next = current==='auto' ? 'light' : current==='light' ? 'dark' : 'auto';
+      cfg.theme = next; store.set(cfg); applyThemeMode(next);
+    });
+    prefersDark.addEventListener('change', ()=> applyThemeMode(store.get().theme||'auto'));
+
+    function setAccent(hex){
+      const root = document.documentElement;
+      root.style.setProperty('--accent', hex);
+      root.style.setProperty('--ring', hex+'40');
+    }
+    $('#btnAccent').onclick = ()=> $('#dlgAccent').showModal();
+    $('#closeAccent').onclick = ()=> $('#dlgAccent').close();
+    $('#accentQuick').addEventListener('input', (e)=>{ setAccent(e.target.value); const cfg=store.get(); cfg.accent=e.target.value; store.set(cfg); });
+
+    function applyConfig(){
+      const cfg = store.get();
+      const you = cfg.you || 'Você';
+      const her = cfg.her || 'Amor';
+      const since = cfg.since ? new Date(cfg.since) : new Date('2024-12-21');
+      const msg = cfg.mainMsg || 'Você é minha parte favorita do dia.';
+      applyThemeMode(cfg.theme||'auto');
+      setAccent(cfg.accent||'#ec407a');
+
+      $('#welcome').textContent = `Bem-vinda, ${her}`;
+      $('#byName').textContent = you;
+      $('#headline').textContent = `${her}, cada dia com você é único`;
+      $('#subheadline').textContent = msg;
+
+      const today = new Date();
+      const days = Math.floor((today - since)/DAY) + 1;
+      $('#daysTogether').textContent = days;
+
+      const nm = nextMonthversary(since, today);
+      const na = nextAnniversary(since, today);
+      $('#nextMonthversary').textContent = diffDays(today, nm);
+      $('#nextDates').textContent = `Mêsversário: ${fmt(nm)} • Aniversário: ${fmt(na)}`;
+
+      startTyping([
+        `${her}, te amo hoje mais que ontem.`,
+        `Obrigad${you.endsWith('a')?'a':'o'} por existir.`,
+        `Lembra do nosso dia ${fmt(since)}? Começou ali.`,
+        msg
+      ]);
+
+      buildTimeline(since, today);
+      buildGallery();
+      updateBadges(days);
+    }
+
+    function diffDays(a,b){ return Math.max(0, Math.ceil((b - a)/DAY)) }
+    const fmt = (d)=> d.toLocaleDateString('pt-BR',{day:'2-digit', month:'2-digit', year:'numeric'})
+
+    function nextMonthversary(since, from){
+      const s = new Date(since.getTime());
+      let y = from.getFullYear(), m = from.getMonth();
+      let candidate = new Date(y, m, s.getDate());
+      if(candidate <= from) candidate = new Date(y, m+1, s.getDate());
+      while(candidate.getDate() !== s.getDate()) candidate = new Date(candidate.getFullYear(), candidate.getMonth()+1, s.getDate());
+      return candidate;
+    }
+    function nextAnniversary(since, from){
+      let y = from.getFullYear();
+      let candidate = new Date(y, since.getMonth(), since.getDate());
+      if(candidate <= from) candidate = new Date(y+1, since.getMonth(), since.getDate());
+      return candidate;
+    }
+
+    function startLiveTimer(){
+      const cfg = store.get(); const since = cfg.since ? new Date(cfg.since) : new Date();
+      const el = $('#liveTimer');
+      const tick = ()=>{
+        const now = new Date();
+        let diff = Math.max(0, now - since);
+        const days = Math.floor(diff / DAY); diff -= days*DAY;
+        const hrs = Math.floor(diff/3600000); diff -= hrs*3600000;
+        const mins = Math.floor(diff/60000); diff -= mins*60000;
+        const secs = Math.floor(diff/1000);
+        el.textContent = `${days}d ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+      }
+      tick(); clearInterval(window.__timer); window.__timer = setInterval(tick, 1000);
+    }
+
+    function startTyping(messages){
+      let i=0; const el = $('#typing');
+      const render = ()=>{
+        const msg = messages[i % messages.length];
+        typeText(el, msg, 20, ()=> setTimeout(()=>{ i++; render(); }, 1200));
+      }
+      render();
+    }
+    function typeText(el, text, speed=30, done){
+      el.innerHTML = '';
+      let idx=0; const caret = document.createElement('span'); caret.className='caret';
+      const iv = setInterval(()=>{
+        el.textContent = text.slice(0, idx++);
+        el.appendChild(caret);
+        if(idx>text.length){ clearInterval(iv); if(done) done(); }
+      }, speed);
+    }
+
+    let currentIdx = 0; let galleryTimer; let galleryPhotos = [];
+    function buildGallery(){
+      const cont = $('#gallery'); cont.innerHTML=''; $('#galleryDots').innerHTML='';
+      const userPhotos = store.photos.all();
+      galleryPhotos = (userPhotos.length? userPhotos : defaultPhotos).slice(0,12);
+      galleryPhotos.forEach((src,i)=>{
+        const img = document.createElement('img');
+        img.src = src; img.alt = `Foto ${i+1}`; if(i===0) img.classList.add('active');
+        img.addEventListener('click', ()=> openLightbox(src));
+        cont.appendChild(img);
+        const d = document.createElement('button'); d.className='dot'; if(i===0) d.classList.add('active'); d.addEventListener('click', ()=> show(i)); $('#galleryDots').appendChild(d);
+      })
+      function show(i){
+        currentIdx=i; const imgs = $$('#gallery img'); const dots = $$('#galleryDots .dot');
+        imgs.forEach((im, k)=> im.classList.toggle('active', k===i));
+        dots.forEach((dd, k)=> dd.classList.toggle('active', k===i));
+        const f = $('#filterSel').value; imgs[i].style.filter = f;
+      }
+      function next(){ show((currentIdx+1)%galleryPhotos.length) }
+      clearInterval(galleryTimer); galleryTimer = setInterval(next, 5000);
+
+      let sx=0; cont.addEventListener('pointerdown', e=> sx=e.clientX);
+      cont.addEventListener('pointerup', e=>{ const dx=e.clientX-sx; if(Math.abs(dx)>40){ show((currentIdx + (dx<0?1:-1) + galleryPhotos.length)%galleryPhotos.length) } })
+
+      show(0);
+    }
+
+    $('#filterSel').addEventListener('change', ()=>{
+      const imgs = $$('#gallery img'); imgs.forEach(im=> im.style.filter = $('#filterSel').value);
+    });
+
+    function openLightbox(src){
+      $('#lightImg').src = src; $('#lightbox').showModal();
+      const img = $('#lightImg'); let scale=1;
+      $('#lightbox').onwheel = (e)=>{ e.preventDefault(); scale = clamp(scale + (e.deltaY<0? .1 : -.1), .5, 3); img.style.transform = `scale(${scale})`; }
+      $('#lightbox').onclick = ()=> { scale=1; img.style.transform='scale(1)'; $('#lightbox').close(); };
+    }
+
+    $('#addImg').onclick = ()=>{
+      const url = $('#imgUrl').value.trim(); if(!url) return;
+      const list = store.photos.all(); list.push(url); store.photos.save(list); $('#imgUrl').value=''; buildGallery();
+    }
+
+    function renderNotes(){
+      const list = store.notes.all(); const wrap = $('#notes'); wrap.innerHTML='';
+      list.forEach((t,i)=>{
+        const d = document.createElement('div'); d.className='note'; d.innerHTML = `<button class="x" title="Excluir">✖</button><div>${escapeHtml(t)}</div>`;
+        d.querySelector('.x').onclick = ()=>{ const arr=store.notes.all(); arr.splice(i,1); store.notes.save(arr); renderNotes(); };
+        wrap.appendChild(d);
+      })
+    }
+    $('#addNote').onclick = ()=>{
+      const t = $('#noteInput').value.trim(); if(!t) return; const arr = store.notes.all(); arr.unshift(t); store.notes.save(arr); $('#noteInput').value=''; renderNotes();
+    }
+
+    function escapeHtml(str){ return str.replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m])) }
+
+    function updateStreak(){
+      const list = store.gratitude.all();
+      const days = new Set(list.map(e=> e.date));
+      let streak=0; let cursor = new Date();
+      while(days.has(cursor.toISOString().slice(0,10))){ streak++; cursor = new Date(cursor - DAY); }
+      $('#streak').textContent = `Streak: ${streak} dias 🔥`;
+    }
+    $('#addGratitude').onclick = ()=>{
+      const v = $('#gratitude').value.trim(); if(!v) return;
+      const list = store.gratitude.all(); const todayStr = new Date().toISOString().slice(0,10);
+      list.unshift({text:v, date:todayStr}); store.gratitude.save(list); $('#gratitude').value=''; updateStreak(); heartsBurst(14);
+    }
+
+    function buildTimeline(since, today){
+      const wrap = $('#timeline'); wrap.innerHTML='';
+      const milestones = [
+        {lbl:'1º mês', date:addMonths(since,1)},
+        {lbl:'100 dias', date:addDays(since,100)},
+        {lbl:'6 meses', date:addMonths(since,6)},
+        {lbl:'1 ano', date:addYears(since,1)},
+        {lbl:'500 dias', date:addDays(since,500)},
+        {lbl:'2 anos', date:addYears(since,2)},
+        {lbl:'1000 dias', date:addDays(since,1000)},
+      ];
+      milestones.sort((a,b)=>a.date-b.date).forEach(m=>{
+        const passed = m.date <= today; const el = document.createElement('div'); el.className='milestone'+(passed?' passed':'');
+        el.innerHTML = `<div style="display:flex; justify-content:space-between; gap:10px"><div>${m.lbl}</div><div class="small">${fmt(m.date)}</div></div>`;
+        wrap.appendChild(el);
+      })
+    }
+    const addDays=(d,n)=> new Date(d.getFullYear(), d.getMonth(), d.getDate()+n)
+    const addMonths=(d,n)=> new Date(d.getFullYear(), d.getMonth()+n, d.getDate())
+    const addYears=(d,n)=> new Date(d.getFullYear()+n, d.getMonth(), d.getDate())
+
+    function updateBadges(days){
+      const defs = [
+        {id:'d7', label:'7 dias 💗', when: d=> d>=7},
+        {id:'d30', label:'30 dias 💞', when: d=> d>=30},
+        {id:'d100', label:'100 dias 💘', when: d=> d>=100},
+        {id:'d365', label:'1 ano 💍', when: d=> d>=365},
+      ];
+      const got = store.badges.all();
+      defs.forEach(b=>{ if(b.when(days)) got[b.id]=true; });
+      store.badges.save(got);
+      const wrap = $('#achievements'); wrap.innerHTML='';
+      Object.keys(got).forEach(k=>{ if(got[k]){ const s=document.createElement('span'); s.className='badge'; s.textContent= defs.find(d=>d.id===k)?.label||k; wrap.appendChild(s); } });
+
+      const header = $('#badges'); header.innerHTML='';
+      Object.keys(got).forEach(k=>{ if(got[k]){ const s=document.createElement('span'); s.className='badge'; s.textContent= defs.find(d=>d.id===k)?.label||k; header.appendChild(s); } });
+    }
+
+    function heartsBurst(n=24){
+      const box = $('#confetti');
+      for(let i=0;i<n;i++){
+        const s = document.createElement('div'); s.className='heart'; s.textContent = ['❤','💖','💘','💗'][i%4];
+        s.style.left = Math.random()*100+'vw'; s.style.top = '-10vh'; s.style.animationDelay = (Math.random()*0.8)+'s'; s.style.fontSize = (12 + Math.random()*18)+'px';
+        box.appendChild(s); setTimeout(()=> s.remove(), 3800);
+      }
+    }
+    $('#btnSurprise').onclick = ()=> heartsBurst(40);
+    $('#btnEaster').onclick = ()=>{
+      if (window.__easterRunning) return;
+      window.__easterRunning = true;
+
+      const btn = $('#btnEaster');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '💘 Segredo!';
+      const iv = setInterval(()=>heartsBurst(20), 600);
+      setTimeout(()=>clearInterval(iv), 6000);
+      const typing = $('#typing');
+      typeText(typing, 'Você achou o segredo! 💘', 18, ()=>{
+        setTimeout(()=> applyConfig(), 2000); 
+      });
+      const got = store.badges.all();
+      got['Eu te amo'] = true;
+      store.badges.save(got);
+      const days = parseInt($('#daysTogether').textContent) || 0;
+      updateBadges(days);
+      const dots = $$('#galleryDots .dot');
+      if (dots.length){
+        const r = Math.floor(Math.random()*dots.length);
+        dots[r].click();
+      }
+      setTimeout(()=>{
+        btn.disabled = false;
+        btn.textContent = originalText;
+        window.__easterRunning = false;
+      }, 6500);
+    };
+
+    const konami = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+    let pressed=[];
+    window.addEventListener('keydown', (e)=>{
+      pressed.push(e.key); pressed = pressed.slice(-konami.length);
+      if(konami.every((k,i)=> k.toLowerCase()===pressed[i]?.toLowerCase())){
+        const iv = setInterval(()=>heartsBurst(20), 800); setTimeout(()=>clearInterval(iv), 6000);
+      }
+    })
+
+    window.addEventListener('click', (e)=>{
+      const h = document.createElement('div'); h.className='click-heart'; h.textContent = '❤'; h.style.left = e.clientX+'px'; h.style.top = e.clientY+'px'; document.body.appendChild(h); setTimeout(()=>h.remove(), 900);
+    })
+
+
+    const player = $('#player');
+    const tracks = $('#tracks');
+    let audioCtx, analyser, dataArr, sourceNode;
+
+    function setupAudio(){
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      }
+      if(audioCtx.state === 'suspended'){
+        audioCtx.resume().catch(()=>{});
+      }
+      if(!sourceNode){
+        try{
+          sourceNode = audioCtx.createMediaElementSource(player);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          dataArr = new Uint8Array(analyser.frequencyBinCount);
+          sourceNode.connect(analyser);
+          analyser.connect(audioCtx.destination);
+        }catch(err){
+          console.warn('WebAudio/Analyzer indisponível (possível CORS). Continuando só com áudio.', err);
+          analyser = null;
+        }
+      }
+      drawViz();
+    }
+
+    function drawViz(){
+      const c = $('#viz');
+      const ctx = c.getContext('2d');
+      function resize(){ c.width=c.clientWidth; c.height=c.clientHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+
+      (function loop(){
+        requestAnimationFrame(loop);
+        ctx.clearRect(0,0,c.width,c.height);
+        if(!analyser){ return; }
+        analyser.getByteFrequencyData(dataArr);
+        const barW = c.width / dataArr.length;
+        for(let i=0;i<dataArr.length;i++){
+          const v = dataArr[i]/255;
+          const h = v * c.height;
+          const x=i*barW;
+          const y=c.height-h;
+          ctx.fillRect(x,y,barW-1,h);
+        }
+      })();
+    }
+
+    function setTrack(u){
+      player.src = u;
+      player.load();
+      localStorage.setItem('romance:track', u);
+    }
+
+    $('#play').onclick = async ()=>{
+      setupAudio();
+      try{
+        await player.play();
+        if(audioCtx?.state === 'suspended') await audioCtx.resume();
+      }catch(err){
+        alert('Não consegui tocar automaticamente. Toque em “Tocar” novamente.');
+        console.error(err);
+      }
+    };
+    $('#pause').onclick = ()=> player.pause();
+    $('#btnMusic').onclick = ()=> player.paused ? $('#play').click() : player.pause();
+    tracks.addEventListener('change', ()=> setTrack(tracks.value));
+    player.addEventListener('play', ()=> audioCtx?.resume?.());
+    $('#btnBeat').onclick = ()=>{ heartsBurst(16) };
+    $('#btnGen').onclick = ()=>{
+      const cfg = store.get();
+      const tone = $('#tone').value, len = $('#len').value, extras = $('#extras').value.trim();
+      const you = cfg.you||'Eu', her = cfg.her||'amor';
+      const chunks = {
+        doce: [
+          `Desde que te conheci, meu mundo ganhou um brilho que não apaga.`,
+          `Seu sorriso é meu lugar seguro e meu ponto de paz.`,
+          `Prometo cuidar de você nos dias bons e, principalmente, nos difíceis.`
+        ],
+        poetica: [
+          `Você é o detalhe que torna tudo inteiro.`,
+          `No silêncio entre um abraço e outro, cabem todos os meus planos.`,
+          `Se o tempo é um rio, eu escolhi ancorar no teu peito.`
+        ],
+        divertida: [
+          `Eu te amo mais que miojo às 3 da manhã.`,
+          `Se a vida fosse série, você seria a temporada que eu re-assisto sempre.`,
+          `Prometo dividir a pipoca (quase sempre).`
+        ],
+        gratidão: [
+          `Obrigad${you.endsWith('a')?'a':'o'} por me lembrar todos os dias do que é o amor de verdade.`,
+          `Você me ensinou a descansar o coração.`,
+          `Sua presença muda o clima da minha vida.`
+        ]
+      };
+      const pool = chunks[tone] || chunks.doce;
+      const size = {curta:1, media:2, longa:3}[len]||2;
+      const pick = (arr,n)=> arr.slice().sort(()=>Math.random()-0.5).slice(0,n);
+      const lines = [
+        `${her},`,
+        ...pick(pool, size),
+        extras? extras: '',
+        `Com amor, ${you}.`
+      ].filter(Boolean);
+      const text = lines.join('\n\n');
+      $('#letter').value = text;
+    }
+    $('#btnCopy').onclick = async ()=>{
+      const t = $('#letter').value; if(!t) return; try{ await navigator.clipboard.writeText(t); alert('Cartinha copiada! 💌') }catch{ alert('Não consegui copiar :(') }
+    }
+    $('#btnPrint').onclick = ()=>{
+      const w = window.open('', '_blank');
+      const font = $('#fontSel').value==='script' ? "'Dancing Script', cursive" : 'Poppins, sans-serif';
+      w.document.write(`<style>body{font-family:${font}; white-space:pre-wrap; font-size:20px; line-height:1.6; padding:24px; color:#222} h1{font-size:28px}</style><h1>💌 Carta para você</h1><div>${($('#letter').value||'').replace(/</g,'&lt;')}</div>`);
+      w.document.close(); w.focus(); w.print();
+    };
+    $('#fontSel').addEventListener('change', ()=>{ document.documentElement.style.setProperty('--font-display', $('#fontSel').value==='script' ? "'Dancing Script', cursive" : 'Poppins, sans-serif') });
+
+    const io = new IntersectionObserver((entries)=>{ entries.forEach(e=> e.isIntersecting && e.target.classList.add('show')) }, {threshold: .08});
+    $$('.reveal').forEach(el=> io.observe(el));
+
+    const whispers = [
+      'Beba água e vem me dar um abraço. 💦🤗',
+      'Se meu dia tem seu sorriso, ele já começou certo. 😊',
+      'Hoje é um bom dia pra te lembrar: eu te amo. 💖',
+      'Você é a minha notificação favorita.'
+    ];
+    $('#btnWhisper').onclick = ()=>{
+      const t = whispers[Math.floor(Math.random()*whispers.length)];
+      alert(t);
+    }
+
+    function setupScratch(){
+      const cvs = $('#scratchCanvas');
+      const wrap = $('#scratchWrap');
+      const ctx = cvs.getContext('2d', { willReadFrequently: true });
+      const RADIUS = 24;
+      let drawing = false;
+
+      function resize(){
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(1, wrap.clientWidth);
+        const h = Math.max(1, wrap.clientHeight);
+        cvs.width  = Math.floor(w * dpr);
+        cvs.height = Math.floor(h * dpr);
+        cvs.style.width = w + 'px';
+        cvs.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#c0c0c0';
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'destination-out';
+      }
+
+      function getXY(e){
+        const rect = cvs.getBoundingClientRect();
+        const cx = (e.clientX ?? (e.touches && e.touches[0]?.clientX)) ?? 0;
+        const cy = (e.clientY ?? (e.touches && e.touches[0]?.clientY)) ?? 0;
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+
+      function drawAt(x, y){
+        ctx.beginPath();
+        ctx.arc(x, y, RADIUS, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      cvs.addEventListener('pointerdown', (e)=>{ drawing = true; const {x,y}=getXY(e); drawAt(x,y); });
+      cvs.addEventListener('pointermove', (e)=>{ if(!drawing) return; const {x,y}=getXY(e); drawAt(x,y); });
+      window.addEventListener('pointerup', ()=> drawing = false);
+
+      cvs.addEventListener('touchstart', (e)=>{ drawing = true; const {x,y}=getXY(e); drawAt(x,y); }, {passive:true});
+      cvs.addEventListener('touchmove',  (e)=>{ if(!drawing) return; const {x,y}=getXY(e); drawAt(x,y); }, {passive:true});
+      window.addEventListener('touchend', ()=> drawing = false);
+
+      function clearedPct(){
+        const { width, height } = cvs;
+        const data = ctx.getImageData(0,0,width,height).data;
+        let clear = 0;
+        for(let i=3;i<data.length;i+=4){ if(data[i] === 0) clear++; }
+        return clear / (width * height);
+      }
+      let checkT;
+      function scheduleCheck(){
+        clearTimeout(checkT);
+        checkT = setTimeout(()=>{
+          if(clearedPct() > 0.5){
+            cvs.style.transition = 'opacity .5s';
+            cvs.style.opacity = '0';
+          }
+        }, 120);
+      }
+      cvs.addEventListener('pointermove', scheduleCheck);
+      cvs.addEventListener('touchmove', scheduleCheck);
+
+      resize();
+      window.addEventListener('resize', resize);
+    }
+
+    function renderBucket(){
+      const list = store.bucket.all(); const wrap = $('#bucket'); wrap.innerHTML='';
+      const done = list.filter(i=> i.done).length; const pct = list.length? Math.round(100*done/list.length):0; $('#bucketProgress').textContent = `${pct}% concluído`;
+      list.forEach((item, i)=>{
+        const d = document.createElement('div'); d.className='note'; d.innerHTML = `<label style="display:flex; gap:8px; align-items:center"><input type="checkbox" ${item.done?'checked':''}/> <span>${escapeHtml(item.text)}</span></label> <button class="x" title="Excluir">✖</button>`;
+        d.querySelector('input').onchange = (e)=>{ const arr = store.bucket.all(); arr[i].done = e.target.checked; store.bucket.save(arr); renderBucket(); };
+        d.querySelector('.x').onclick = ()=>{ const arr = store.bucket.all(); arr.splice(i,1); store.bucket.save(arr); renderBucket(); };
+        wrap.appendChild(d);
+      })
+    }
+    $('#addBucket').onclick = ()=>{ const t=$('#bucketInput').value.trim(); if(!t) return; const arr=store.bucket.all(); arr.unshift({text:t, done:false}); store.bucket.save(arr); $('#bucketInput').value=''; renderBucket(); }
+
+    function downloadICS(title, desc, start){
+      const dt = (d)=> d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+      const end = new Date(new Date(start).getTime()+60*60*1000);
+      const ics = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT    
+UID:${Date.now()}@love.site
+DTSTAMP:${dt(new Date())}
+DTSTART:${dt(new Date(start))}
+DTEND:${dt(end)}
+SUMMARY:${title}
+DESCRIPTION:${desc}
+END:VEVENT
+END:VCALENDAR`;
+      const a = document.createElement('a'); a.href = 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics); a.download = 'evento.ics'; a.click();
+    }
+    $('#btnAddCalendar').onclick = ()=>{
+      const cfg = store.get(); const since = cfg.since? new Date(cfg.since): new Date();
+      const nm = nextMonthversary(since, new Date()); nm.setHours(9,0,0,0);
+      downloadICS('Mêsversário ❤️', 'Comemorar nosso mêsversário', nm);
+    }
+
+    function doBackup(){
+      const payload = {
+        config: store.get(),
+        notes: store.notes.all(), photos: store.photos.all(),
+        gratitude: store.gratitude.all(), bucket: store.bucket.all(), badges: store.badges.all()
+      };
+      const a = document.createElement('a'); a.href='data:application/json,'+encodeURIComponent(JSON.stringify(payload)); a.download='meu-amor-backup.json'; a.click();
+    }
+    $('#btnBackup').onclick = doBackup;
+    $('#restoreFile').addEventListener('change', (e)=>{
+      const file = e.target.files[0]; if(!file) return; const fr = new FileReader(); fr.onload = ()=>{
+        try{
+          const data = JSON.parse(fr.result);
+          if(data.config) store.set(data.config);
+          if(data.notes) store.notes.save(data.notes);
+          if(data.photos) store.photos.save(data.photos);
+          if(data.gratitude) store.gratitude.save(data.gratitude);
+          if(data.bucket) store.bucket.save(data.bucket);
+          if(data.badges) store.badges.save(data.badges);
+          applyConfig(); renderNotes(); renderBucket(); startLiveTimer(); buildGallery(); updateStreak();
+          alert('Backup restaurado!');
+        }catch(err){ alert('Arquivo inválido :(') }
+      }; fr.readAsText(file);
+    });
+
+    const IDEAS = [
+      {text:'Piquenique no parque com a nossa playlist', vibe:'romantico', budget:'$', time:'tarde', place:'natureza', weather:'sol'},
+      {text:'Noite de filmes em casa com fondue', vibe:'caseiro', budget:'$', time:'noite', place:'casa', weather:'any'},
+      {text:'Café da manhã reforçado + passeio de bike', vibe:'aventura', budget:'$', time:'manha', place:'cidade', weather:'sol'},
+      {text:'Tour de sorvetes pela cidade (3 sabores, 3 lojas)', vibe:'gastronomia', budget:'$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Visitar uma exposição/museu e comentar as obras', vibe:'cultura', budget:'$$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Jantar à luz de velas preparado por nós dois', vibe:'gastronomia', budget:'$$', time:'noite', place:'casa', weather:'any'},
+      {text:'Trilha leve + pôr do sol', vibe:'aventura', budget:'$', time:'tarde', place:'natureza', weather:'sol'},
+      {text:'Aula de dança (YouTube) na sala + popcorn', vibe:'caseiro', budget:'$', time:'noite', place:'casa', weather:'chuva'},
+      {text:'Caça ao tesouro fotográfica no centro da cidade', vibe:'aventura', budget:'$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Degustação de queijos e vinhos (ou sucos) em casa', vibe:'gastronomia', budget:'$$', time:'noite', place:'casa', weather:'chuva'},
+      {text:'Sessão de fotos “polaroid” com cenários caseiros', vibe:'caseiro', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Pintura a dois (telas ou camisetas)', vibe:'cultura', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Karaokê em casa com prêmios engraçados', vibe:'caseiro', budget:'$', time:'noite', place:'casa', weather:'any'},
+      {text:'Restaurante surpresa (um escolhe, o outro só vai)', vibe:'romantico', budget:'$$$', time:'noite', place:'cidade', weather:'any'},
+      {text:'Observação de estrelas com cobertor e chocolate quente', vibe:'romantico', budget:'$', time:'noite', place:'natureza', weather:'sol'},
+      {text:'Pôr do sol na laje com pizza e nossa playlist', vibe:'romantico', budget:'$', time:'noite', place:'casa', weather:'sol'},
+      {text:'Noite de jogos de tabuleiro + sobremesa caseira', vibe:'caseiro', budget:'$', time:'noite', place:'casa', weather:'any'},
+      {text:'Café temático em livraria + troca de cartas', vibe:'cultura', budget:'$$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Passeio de patins na orla + água de coco', vibe:'aventura', budget:'$', time:'tarde', place:'cidade', weather:'sol'},
+      {text:'Caminhada em trilha com piquenique de frutas', vibe:'aventura', budget:'$', time:'manha', place:'natureza', weather:'sol'},
+      {text:'Cozinha italiana a dois (massa do zero)', vibe:'gastronomia', budget:'$$', time:'noite', place:'casa', weather:'any'},
+      {text:'Tour de grafites e murais para fotos', vibe:'cultura', budget:'$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Feira de hortifruti + cozinhar juntos', vibe:'gastronomia', budget:'$', time:'manha', place:'cidade', weather:'any'},
+      {text:'Noite de astronomia com app de constelações', vibe:'romantico', budget:'$', time:'noite', place:'natureza', weather:'sol'},
+      {text:'Spa caseiro: máscaras, velas e massagem', vibe:'caseiro', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Aula de fotografia ao pôr do sol (YouTube)', vibe:'cultura', budget:'$', time:'tarde', place:'natureza', weather:'sol'},
+      {text:'Escrever e gravar nossa música (voz + celular)', vibe:'cultura', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Café da manhã na cama com bilhetinhos', vibe:'romantico', budget:'$', time:'manha', place:'casa', weather:'any'},
+      {text:'Voluntariado juntos por 2 horas', vibe:'cultura', budget:'$', time:'manha', place:'cidade', weather:'any'},
+      {text:'Tour de food trucks pela cidade', vibe:'gastronomia', budget:'$$', time:'noite', place:'cidade', weather:'any'},
+      {text:'Amanhecer na praia + fotos', vibe:'romantico', budget:'$', time:'manha', place:'natureza', weather:'sol'},
+      {text:'Cinema ao ar livre (lençol + projetor/notebook)', vibe:'romantico', budget:'$$', time:'noite', place:'natureza', weather:'sol'},
+      {text:'Desafio de receitas com ingredientes misteriosos', vibe:'gastronomia', budget:'$$', time:'noite', place:'casa', weather:'any'},
+      {text:'Maratona de série com cobertor e chocolate', vibe:'caseiro', budget:'$', time:'noite', place:'casa', weather:'chuva'},
+      {text:'Barco a pedal no parque', vibe:'aventura', budget:'$$', time:'tarde', place:'natureza', weather:'sol'},
+      {text:'Caçada de livros em sebos (um para o outro)', vibe:'cultura', budget:'$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Aula de yoga a dois (YouTube) + smoothie', vibe:'caseiro', budget:'$', time:'manha', place:'casa', weather:'any'},
+      {text:'Roteiro de pôres do sol pela cidade (3 pontos)', vibe:'romantico', budget:'$', time:'tarde', place:'cidade', weather:'sol'},
+      {text:'Dia sem telas: cozinhar, conversar e caminhar', vibe:'romantico', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Desafio de 10 fotos criativas em 1 hora', vibe:'aventura', budget:'$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Jardim em vasos: plantar ervas juntos', vibe:'caseiro', budget:'$', time:'manha', place:'casa', weather:'any'},
+      {text:'Pintura em cerâmica na oficina local', vibe:'cultura', budget:'$$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Roteiro de cafeterias com notas e selfies', vibe:'gastronomia', budget:'$$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Trilha noturna leve com lanternas', vibe:'aventura', budget:'$', time:'noite', place:'natureza', weather:'any'},
+      {text:'Piquenique dentro de casa com luzinhas', vibe:'romantico', budget:'$', time:'noite', place:'casa', weather:'chuva'},
+      {text:'Caixa do tempo: cartas para abrir em 1 ano', vibe:'romantico', budget:'$', time:'noite', place:'casa', weather:'any'},
+      {text:'Workshop relâmpago (caligrafia/origami) online', vibe:'cultura', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Rolê de bikes/patinetes compartilhadas', vibe:'aventura', budget:'$$', time:'tarde', place:'cidade', weather:'sol'},
+      {text:'Tour de pastel e caldo de cana na feira', vibe:'gastronomia', budget:'$', time:'manha', place:'cidade', weather:'any'},
+      {text:'Banho de chuva com roupas velhas + chocolate quente', vibe:'romantico', budget:'$', time:'tarde', place:'natureza', weather:'chuva'},
+      {text:'Desenhar um ao outro em 10 minutos (desafio)', vibe:'cultura', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Visita ao planetário ou observatório', vibe:'cultura', budget:'$$', time:'noite', place:'cidade', weather:'any'},
+      {text:'Noite de poesia: 3 poemas para declamar', vibe:'romantico', budget:'$', time:'noite', place:'casa', weather:'any'},
+      {text:'Teste de sabores às cegas (frutas/chocolates)', vibe:'gastronomia', budget:'$', time:'noite', place:'casa', weather:'any'},
+      {text:'Tour de kombucha/cerveja artesanal (ou sucos)', vibe:'gastronomia', budget:'$$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Feira de antiguidades e achadinhos', vibe:'cultura', budget:'$', time:'manha', place:'cidade', weather:'any'},
+      {text:'Recriar nossa primeira foto juntos', vibe:'romantico', budget:'$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Mapa de sonhos: colagem de metas do casal', vibe:'caseiro', budget:'$', time:'tarde', place:'casa', weather:'any'},
+      {text:'Aula de escalada indoor', vibe:'aventura', budget:'$$$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Passeio de caiaque no lago', vibe:'aventura', budget:'$$$', time:'manha', place:'natureza', weather:'sol'},
+      {text:'Caminho das cachoeiras (trilha fácil)', vibe:'aventura', budget:'$$', time:'manha', place:'natureza', weather:'sol'},
+      {text:'Tour de pizzas de forno a lenha', vibe:'gastronomia', budget:'$$$', time:'noite', place:'cidade', weather:'any'},
+      {text:'Café no mirante ao nascer do sol', vibe:'romantico', budget:'$', time:'manha', place:'natureza', weather:'sol'},
+      {text:'“36 perguntas do amor” + chazinho', vibe:'romantico', budget:'$', time:'noite', place:'casa', weather:'any'},
+      {text:'Curso rápido de fotos no celular + prática na rua', vibe:'cultura', budget:'$', time:'tarde', place:'cidade', weather:'any'},
+      {text:'Pedalinho no parque + sorvete depois', vibe:'romantico', budget:'$$', time:'tarde', place:'natureza', weather:'sol'}
+    ];
+
+    $('#btnDates').onclick = ()=> $('#dlgDates').showModal();
+    $('#closeDates').onclick = ()=> $('#dlgDates').close();
+
+    function filterIdeas(){
+      const vibe = $('#dateVibe').value;
+      const budget = $('#dateBudget').value;
+      const time = $('#dateTime').value;
+      const place = $('#datePlace').value;
+      const weather = $('#dateWeather').value;
+
+      let list = IDEAS.filter(it=>{
+        const wOK = weather==='any' || it.weather==='any' || it.weather===weather;
+        const vOK = vibe==='any' || it.vibe===vibe;
+        const bOK = budget==='any' || it.budget===budget;
+        const tOK = time==='any' || it.time===time;
+        const pOK = place==='any' || it.place===place;
+        return wOK && vOK && bOK && tOK && pOK;
+      });
+      if(!list.length) list = IDEAS.slice();
+      return list.sort(()=>Math.random()-0.5).slice(0,6);
+    }
+
+    function nextSaturdayAtDefault(){
+      const d = new Date();
+      const day = d.getDay();
+      const add = (6 - day + 7) % 7 || 7;
+      const sat = addDays(d, add);
+      sat.setHours(20,0,0,0);
+      return sat;
+    }
+
+    function renderIdeas(){
+      const ideas = filterIdeas();
+      const box = $('#ideasList'); box.innerHTML = '';
+      ideas.forEach(it=>{
+        const row = document.createElement('div');
+        row.className='idea';
+        row.innerHTML = `<div>${it.text} <div class="small">(${it.vibe} • ${it.budget} • ${it.place})</div></div>
+                         <div class="actions">
+                           <button class="btn-outline">Salvar nos planos</button>
+                           <button>📅 ICS</button>
+                         </div>`;
+        const [btnSave, btnICS] = row.querySelectorAll('button');
+        btnSave.onclick = ()=>{
+          const arr = store.bucket.all(); arr.unshift({text: it.text, done:false}); store.bucket.save(arr); renderBucket(); heartsBurst(8);
+        };
+        btnICS.onclick = ()=>{
+          const dateStr = $('#ideaDate').value;
+          const timeStr = $('#ideaTime').value || '20:00';
+          let start;
+          if(dateStr){
+            start = new Date(dateStr + 'T' + (timeStr.length===5? timeStr+':00' : timeStr));
+          }else{
+            start = nextSaturdayAtDefault();
+          }
+          downloadICS(it.text, 'Nosso encontro 💞', start);
+        };
+        box.appendChild(row);
+      });
+    }
+    $('#genIdeas').onclick = renderIdeas;
+    async function shareData({text='', url=location.href, title=document.title}){
+      const sharePayload = { title, text, url };
+      try{
+        if(navigator.share){
+          await navigator.share(sharePayload);
+        }else{
+          await navigator.clipboard.writeText(`${text ? text+'\n\n' : ''}${url}`);
+          alert('Link copiado para a área de transferência');
+        }
+      }catch(err){
+        if(err?.name !== 'AbortError'){
+          const fallback = `${text ? text+'\n\n' : ''}${url}`;
+          prompt('Não foi possível compartilhar automaticamente. Copie manualmente:', fallback);
+        }
+      }
+    }
+    function buildShareText(){
+      const letter = ($('#letter')?.value || '').trim();
+      const snippet = letter ? `\n\nTrecho da nossa carta:\n“${letter.slice(0,200)}${letter.length>200?'…':''}”` : '';
+      const headline = $('#headline')?.textContent?.trim() || 'Nós dois 💖';
+      return `${headline}\nFeito com carinho pra você.${snippet}`;
+    }
+    $('#btnShare')?.addEventListener('click', async ()=>{
+      const btn = $('#btnShare');
+      const old = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      await shareData({ text: buildShareText(), url: location.href, title: document.title });
+      btn.disabled = false; btn.textContent = old;
+    });
+  
+    $('#btnShareLetter')?.addEventListener('click', async ()=>{
+      const txt = ($('#letter')?.value || '').trim();
+      if(!txt){ alert('Escreva ou gere uma cartinha primeiro 💌'); return; }
+      const btn = $('#btnShareLetter');
+      const old = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      await shareData({ text: ` Carta para você\n\n${txt}`, url: location.href, title: 'Nossa carta 💌' });
+      btn.disabled = false; btn.textContent = old;
+    });
+
+ 
+    const menuBtn = $('#btnMenu');
+    const controlsPanel = $('#controlsPanel');
+    menuBtn?.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const open = !controlsPanel.classList.contains('open');
+      controlsPanel.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e)=>{
+      if(controlsPanel.classList.contains('open') && !controlsPanel.contains(e.target) && e.target !== menuBtn){
+        controlsPanel.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const cfg = store.get();
+      if(!cfg.since){
+        store.set({you:'Você', her:'Luiza', since:'2023-01-01', mainMsg:'Você é minha parte favorita do dia.', theme:'auto', accent:'#ec407a'});
+      }
+      applyConfig();
+      renderNotes();
+      renderBucket();
+      updateStreak();
+      startLiveTimer();
+      buildGallery();
+      setupScratch();
+      renderIdeas();
+
+      const savedTrack = localStorage.getItem('romance:track');
+      if(savedTrack){ tracks.value = savedTrack; setTrack(savedTrack); } else setTrack(tracks.value);
+    });
+  </script>
+</body>
+</html>
